@@ -9,7 +9,9 @@ First, define a `PlayerGameTracker` to track which game players join and to find
 Tracker tracker = new PlayerGameTracker()
 ```
 
-Then create a new class extending `Game` to contain your game logic. An example game can be found [here](https://github.com/emortaldev/immortal/blob/main/src/main/java/dev/emortal/immortal/demo/ParkourTagGame.java)
+Then create a new class extending `Game` to contain your game logic. (An example game can be found [here](https://github.com/emortaldev/immortal/blob/main/src/main/java/dev/emortal/immortal/demo/ParkourTagGame.java))
+
+A game object helps you organise your code and also handles things like instance unregistering and tracking for you
 ```java
 public class ExampleGame extends Game {
     @Override
@@ -66,16 +68,5 @@ tracker.getGames(ExampleGame.class) // Only ExampleGames
 # Creating a lobby
 Now that you know how to create a game and start it, you may want to have a lobby to contain players before a game starts.
 
-## Countdowns
-Immortal provides utilities to make creating countdowns easier
-```java
-// Create a countdown that is 5 seconds long
-Task countdownTask = Countdown.startCountdown(5, (num) -> {
-  // Code to run every second of the countdown
-  player.sendMessage(Component.text("Game starting in " + num + " seconds!"));
-}, () -> {
-  // Code to run once the countdown has finished
-  Game game = new ExampleGame(tracker, players);
-  game.start();
-});
+An example lobby can be found [here](https://github.com/emortaldev/immortal/blob/main/src/main/java/dev/emortal/immortal/demo/Lobby.java)
 ```
