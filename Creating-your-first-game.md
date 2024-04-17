@@ -69,4 +69,3 @@ tracker.getGames(ExampleGame.class) // Only ExampleGames
 Now that you know how to create a game and start it, you may want to have a lobby to contain players before a game starts.
 
 An example lobby can be found [here](https://github.com/emortaldev/immortal/blob/main/src/main/java/dev/emortal/immortal/demo/Lobby.java)
-```
